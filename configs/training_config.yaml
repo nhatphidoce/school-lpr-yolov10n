@@ -1,0 +1,42 @@
+# YOLOv10n Training Configuration for School LPR
+# Optimized for school entrance/exit scenarios
+
+# ==================== MODEL ====================
+model: yolov10n.pt  # nano model - fastest inference
+
+# ==================== TRAINING PARAMS ====================
+epochs: 100
+batch_size: 16
+img_size: 640
+patience: 20  # Early stopping patience
+
+# ==================== OPTIMIZER ====================
+lr0: 0.01          # Initial learning rate
+lrf: 0.01          # Final learning rate
+momentum: 0.937    # Optimizer momentum
+weight_decay: 0.0005  # Weight decay
+
+# ==================== AUGMENTATION ====================
+hsv_h: 0.015       # HSV-Hue augmentation
+hsv_s: 0.7         # HSV-Saturation augmentation
+hsv_v: 0.4         # HSV-Value augmentation
+degrees: 10.0      # Rotation degrees
+translate: 0.1     # Translation
+scale: 0.5         # Scaling
+fliplr: 0.5        # Flip left-right
+flipud: 0.0        # Flip up-down
+mosaic: 1.0        # Mosaic augmentation
+mixup: 0.0         # Mixup augmentation
+
+# ==================== DEVICE ====================
+device: 0          # GPU index (0 for first GPU, 'cpu' for CPU)
+workers: 4         # DataLoader workers
+
+# ==================== OUTPUT ====================
+project: runs/detect    # Project directory
+name: school_lpr_v1     # Run name
+exist_ok: true         # Allow existing project
+save: true             # Save model checkpoints
+augment: true          # Use augmentation
+plots: true            # Save training plots
+verbose: true          # Verbose output
